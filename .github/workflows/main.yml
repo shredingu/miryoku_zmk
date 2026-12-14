@@ -361,6 +361,7 @@ jobs:
           echo "::endgroup::"
 
           echo "::group::copy"
+          cp "${GITHUB_WORKSPACE}/zmk/app/build/zephyr/.config" "${{ steps.main.outputs.artifact_dir }}/zephyr.config" || true
           for extension in 'uf2' 'bin' 'hex' 'elf'
           do
             file="${GITHUB_WORKSPACE}/zmk/app/build/zephyr/zmk.$extension"
