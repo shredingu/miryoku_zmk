@@ -155,7 +155,7 @@ jobs:
             modules="${{ matrix.modules }}"
           fi
 
-          run_name=`echo $run_name | tr ' ' '-'`
+          run_name=`echo $run_name | tr ' /@' '-__'`
           echo "run_name=$run_name" >> $GITHUB_OUTPUT
 
           echo "::endgroup::"
@@ -243,7 +243,12 @@ jobs:
           user=`echo "$zmk" | cut -f 1 -d '/'`
           repo=`echo "$zmk" | cut -f 2 -d '/'`
           branch=`echo "$zmk" | cut -f 3- -d '/'`
-          git clone -b "$branch" --depth 1 "https://github.com/$user/$repo.git" 'zmk'
+          # fetch by ref so a branch, tag or commit SHA can be used
+          git init -q 'zmk'
+          git -C 'zmk' remote add origin "https://github.com/$user/$repo.git"
+          git -C 'zmk' fetch --depth 1 origin "$branch"
+          git -C 'zmk' checkout -q FETCH_HEAD
+          echo "zmk commit: `git -C 'zmk' rev-parse HEAD`"
           echo "::endgroup::"
 
           echo "::group::merge"

@@ -1,21 +1,23 @@
 # Copyright 2022 Manna Harbour
 # https://github.com/manna-harbour/miryoku
 
-name: 'Build sweeq nice_nano_v2'
+name: 'Build sweeq nice_nano (ZMK main, Zephyr 4.1)'
 on: workflow_dispatch
 jobs:
   build:
     uses: ./.github/workflows/main.yml
     secrets: inherit
     with:
-      board: '["nice_nano_v2"]'
+      board: '["nice_nano//zmk"]'
       shield: '["sweeq_left","sweeq_right"]'
       nav: '["vi"]'
       # modules: '["shredingu/cirque-input-module/feat/idle-waker-wake-from-sleep-fixes"]'
-      modules: '["shredingu/cirque-input-module/main"]'
+      # trackpad uses Zephyr's in-tree cirque,pinnacle driver, no extra module needed
       custom_config: '["#define MIRYOKU_KLUDGE_SOFT_OFF"]'
       # custom_config: '["#define MIRYOKU_KLUDGE_MOUSEKEYSPR"]'
       kconfig: '["CONFIG_ZMK_PM_SOFT_OFF=y"]'
+      # ZMK main pinned to a commit for reproducible builds
+      branches: '["zmkfirmware/zmk/603bc3c75759ae59ead26d7e772f91157833a2e8"]'
       # branches:
       #   '["zmkfirmware/zmk/main
       #   shredingu/zmk/feat/pointers-move-scroll"]'
