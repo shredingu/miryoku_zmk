@@ -16,7 +16,7 @@ jobs:
       custom_config: '["#define MIRYOKU_KLUDGE_SOFT_OFF"]'
       # custom_config: '["#define MIRYOKU_KLUDGE_MOUSEKEYSPR"]'
       # one matrix entry; lines separated by \n
-      kconfig: '["CONFIG_ZMK_PM_SOFT_OFF=y\nCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=300000"]'
+      kconfig: '["CONFIG_ZMK_PM_SOFT_OFF=y\nCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=600000"]'
       # ZMK main pinned to a commit for reproducible builds
       branches: '["zmkfirmware/zmk/603bc3c75759ae59ead26d7e772f91157833a2e8"]'
       # branches:
